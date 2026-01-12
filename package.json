@@ -1,0 +1,54 @@
+{
+  "name": "red-black-map",
+  "private": false,
+  "version": "1.0.0",
+  "description": "A TypeScript Map implementation that maintains keys in sorted order using an underlying red-black tree",
+  "type": "module",
+  "exports": {
+    ".": "./dist/index.js"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE.txt"
+  ],
+  "scripts": {
+    "build": "rimraf dist && rimraf docs && tsc",
+    "test": "npm run test:types && vitest --exclude=tests/performance.spec.ts --no-watch",
+    "test:types": "tsc --noEmit tests/type-check.ts --module NodeNext --target ESNext --strict",
+    "test:coverage": "npm run test:types && vitest --exclude=tests/performance.spec.ts --no-watch --coverage",
+    "test:performance": "vitest run tests/performance.spec.ts --no-watch",
+    "prepublishOnly": "npm run build"
+  },
+  "keywords": [
+    "red black tree",
+    "red black map",
+    "red-black tree",
+    "red-black map",
+    "map",
+    "treemap",
+    "tree map",
+    "sortedmap",
+    "sorted map",
+    "orderedmap",
+    "ordered map",
+    "map with sorted keys",
+    "map with ordered keys"
+  ],
+  "author": "matrm <matrm@gmx.com>",
+  "license": "MIT",
+  "devDependencies": {
+    "@vitest/coverage-v8": "^4.0.16",
+    "rimraf": "^6.1.2",
+    "typescript": "^5.9.3",
+    "vitest": "^4.0.16"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/matrm/red-black-map-ts.git"
+  },
+  "bugs": {
+    "url": "https://github.com/matrm/red-black-map-ts/issues"
+  },
+  "homepage": "https://github.com/matrm/red-black-map-ts#readme"
+}
